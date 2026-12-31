@@ -22,6 +22,12 @@ export default defineConfig({
   build: {
     outDir: "dist/public",
     emptyOutDir: true,
+    rollupOptions: {
+      input: {
+        main: path.resolve(import.meta.dirname, "index.html"),
+        pricing: path.resolve(import.meta.dirname, "pricing/index.html"),
+      },
+    },
   },
   server: {
     port,

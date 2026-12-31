@@ -7,11 +7,16 @@ const links = [
   { label: "Why AirFns", href: "#why" },
   { label: "About", href: "#about" },
   { label: "Contact", href: "#contact" },
+  { label: "Pricing", href: "/pricing/" },
 ];
 
 const sectionIds = ["hero", "services", "work", "why", "about", "contact"];
 
 function scrollTo(id: string) {
+  if (id.startsWith("/")) {
+    window.location.assign(id);
+    return;
+  }
   const el = document.querySelector(id);
   if (el) el.scrollIntoView({ behavior: "smooth" });
 }

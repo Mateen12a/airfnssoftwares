@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Switch, Route, Router as WouterRouter } from "wouter";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import Navbar from "./components/Navbar";
@@ -30,10 +31,22 @@ function Home() {
   );
 }
 
+/**
+ * /pricing/ is its own static page. If the host sends /pricing to this app
+ * instead, go to the real file, keeping campaign tags on the link.
+ */
+function ToPricing() {
+  useEffect(() => {
+    window.location.replace(`/pricing/index.html${window.location.search}${window.location.hash}`);
+  }, []);
+  return null;
+}
+
 function Router() {
   return (
     <Switch>
       <Route path="/" component={Home} />
+      <Route path="/pricing" component={ToPricing} />
       <Route path="/daya-motive" component={DayaInvite} />
       <Route path="/daya-motive/admin" component={DayaAdmin} />
     </Switch>

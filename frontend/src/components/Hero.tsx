@@ -100,11 +100,11 @@ export default function Hero() {
         >
           <MagneticButton
             variant="primary"
-            onClick={() => scrollTo("#work")}
+            onClick={() => window.location.assign("/pricing/")}
             className="px-7 sm:px-8 py-3.5 w-full sm:w-auto"
-            data-testid="hero-cta-work"
+            data-testid="hero-cta-pricing"
           >
-            See Our Work
+            See Our Prices
           </MagneticButton>
           <MagneticButton
             variant="outline"

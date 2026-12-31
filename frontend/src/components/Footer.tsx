@@ -5,9 +5,14 @@ const links = [
   { label: "Products", href: "#products" },
   { label: "About", href: "#about" },
   { label: "Contact", href: "#contact" },
+  { label: "Pricing", href: "/pricing/" },
 ];
 
 function scrollTo(id: string) {
+  if (id.startsWith("/")) {
+    window.location.assign(id);
+    return;
+  }
   const el = document.querySelector(id);
   if (el) el.scrollIntoView({ behavior: "smooth" });
 }
