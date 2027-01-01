@@ -37,7 +37,9 @@ function Home() {
  */
 function ToPricing() {
   useEffect(() => {
-    window.location.replace(`/pricing/index.html${window.location.search}${window.location.hash}`);
+    // The static page lives at /pricing/. If that address still lands here, name the file so it cannot loop.
+    const page = window.location.pathname.endsWith("/") ? "/pricing/index.html" : "/pricing/";
+    window.location.replace(`${page}${window.location.search}${window.location.hash}`);
   }, []);
   return null;
 }
